@@ -66,6 +66,8 @@ h4,
 }
 
 .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
   font-family: var(--font-sans);
   background: var(--color-cream-100);
   z-index: 0;

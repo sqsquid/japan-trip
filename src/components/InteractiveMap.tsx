@@ -180,7 +180,7 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
 
       <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="overflow-hidden rounded-2xl border border-stone-line bg-white shadow-[0_8px_30px_rgb(44_42_38_/_0.05)] lg:sticky lg:top-4">
-          <div className="relative h-[360px] w-full sm:h-[440px]">
+          <div className="relative aspect-[4/3] w-full min-h-[320px] sm:aspect-auto sm:h-[520px]">
             {!mapReady ? (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-cream-100 text-sm text-ink-700/70">
                 <MapIcon className="mr-2 h-4 w-4 animate-pulse" />
@@ -190,7 +190,7 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
             <MapContainer
               center={[36.2, 139.4]}
               zoom={7}
-              className="absolute inset-0 z-0 h-full w-full"
+              className="absolute inset-0 z-0 !h-full !w-full"
               scrollWheelZoom={false}
               whenReady={() => setMapReady(true)}
             >
@@ -273,32 +273,36 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
               </a>
 
               {selected.id === 'loc-meeting' ? (
-                <div className="mt-5 space-y-3 rounded-xl bg-cream-50 p-3">
-                  <p className="text-xs font-medium text-moss-600">可編輯會合點</p>
-                  <EditableText
-                    label="名稱"
-                    value={selected.nameZh}
-                    onSave={(v) => updateMeetingPoint('nameZh', v)}
-                  />
-                  <EditableText
-                    label="地址／說明"
-                    value={selected.address ?? ''}
-                    onSave={(v) => updateMeetingPoint('address', v)}
-                  />
-                  <EditableText
-                    label="備註"
-                    value={selected.note ?? ''}
-                    multiline
-                    onSave={(v) => updateMeetingPoint('note', v)}
-                  />
-                </div>
+                <details className="mt-4 rounded-xl bg-cream-50 p-3">
+                  <summary className="cursor-pointer text-xs font-medium text-moss-600">
+                    編輯會合點資料
+                  </summary>
+                  <div className="mt-3 space-y-3">
+                    <EditableText
+                      label="名稱"
+                      value={selected.nameZh}
+                      onSave={(v) => updateMeetingPoint('nameZh', v)}
+                    />
+                    <EditableText
+                      label="地址／說明"
+                      value={selected.address ?? ''}
+                      onSave={(v) => updateMeetingPoint('address', v)}
+                    />
+                    <EditableText
+                      label="備註"
+                      value={selected.note ?? ''}
+                      multiline
+                      onSave={(v) => updateMeetingPoint('note', v)}
+                    />
+                  </div>
+                </details>
               ) : null}
             </div>
           ) : (
             <p className="text-sm text-ink-700/60">請選擇地圖上的地點。</p>
           )}
 
-          <ul className="mt-5 max-h-48 space-y-2 overflow-y-auto border-t border-stone-line pt-4">
+          <ul className="mt-5 max-h-40 space-y-2 overflow-y-auto border-t border-stone-line pt-4">
             {filtered.map((loc) => (
               <li key={loc.id}>
                 <button

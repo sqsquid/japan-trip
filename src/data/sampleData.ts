@@ -4,7 +4,7 @@ const maps = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 
 export const SAMPLE_TRIP: TripData = {
-  version: 4,
+  version: 5,
   title: '日本之旅 — 群馬 & 東京',
   titleEn: 'Japan Trip — Gunma & Tokyo',
   dates: '2026年12月9日–12日',
@@ -675,7 +675,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '外層塗上甜鹹味噌醬再燒香，係群馬代表性小食。',
       tip: '喺當地小食店或手信店留意有冇得賣。',
       image:
-        'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=800&q=80',
       shopVerified: false,
     },
     {
@@ -729,7 +729,7 @@ export const SAMPLE_TRIP: TripData = {
       nameJa: '漬物',
       description: '日式醃菜，適合配白飯或做小食。',
       image:
-        'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=800&q=80',
       shopHints: ['溫泉街商店（待確認）'],
       verified: false,
     },
