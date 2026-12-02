@@ -10,4 +10,10 @@ export default defineConfig({
     // Public tunnels (Cloudflare / LocalTunnel / Serveo) proxy with their own Host header.
     allowedHosts: true,
   },
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+    allowedHosts: true,
+  },
 })
+
