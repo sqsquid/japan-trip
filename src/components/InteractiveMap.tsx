@@ -57,7 +57,11 @@ function FitBounds({ locations }: { locations: MapLocation[] }) {
   useEffect(() => {
     if (!locations.length) return
     const bounds = L.latLngBounds(locations.map((l) => [l.lat, l.lng]))
+    // Invalidate size first so the tile pane fills the fixed-height container.
+    map.invalidateSize()
     map.fitBounds(bounds.pad(0.18))
+    const timer = window.setTimeout(() => map.invalidateSize(), 120)
+    return () => window.clearTimeout(timer)
   }, [locations, map])
   return null
 }
@@ -176,7 +180,7 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="overflow-hidden rounded-2xl border border-stone-line bg-white shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
-          <div className="relative h-[360px] sm:h-[440px]">
+          <div className="relative h-[360px] w-full sm:h-[440px]">
             {!mapReady ? (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-cream-100 text-sm text-ink-700/70">
                 <MapIcon className="mr-2 h-4 w-4 animate-pulse" />
@@ -186,7 +190,7 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
             <MapContainer
               center={[36.2, 139.4]}
               zoom={7}
-              className="h-full w-full"
+              className="absolute inset-0 z-0 h-full w-full"
               scrollWheelZoom={false}
               whenReady={() => setMapReady(true)}
             >

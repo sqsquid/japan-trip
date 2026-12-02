@@ -14,42 +14,83 @@ export interface TripRepository {
   resetTrip: () => Promise<TripData>
 }
 
+/**
+ * Merge stored user state onto the latest sample defaults.
+ * On version bump we refresh catalogue data (foods, locations, etc.)
+ * but keep checklist ticks, notes, day edits and transport edits.
+ */
 function mergeWithSample(stored: Partial<TripData> | null): TripData {
-  if (!stored || stored.version !== SAMPLE_TRIP.version) {
-    return structuredClone(SAMPLE_TRIP)
+  if (!stored) return structuredClone(SAMPLE_TRIP)
+
+  const base = structuredClone(SAMPLE_TRIP)
+  const versionChanged = stored.version !== SAMPLE_TRIP.version
+
+  if (!versionChanged) {
+    return {
+      ...base,
+      ...stored,
+      version: SAMPLE_TRIP.version,
+      days: stored.days?.length ? stored.days : base.days,
+      locations: stored.locations?.length ? stored.locations : base.locations,
+      foods: stored.foods?.length ? stored.foods : base.foods,
+      souvenirs: stored.souvenirs?.length ? stored.souvenirs : base.souvenirs,
+      checklist: stored.checklist?.length ? stored.checklist : base.checklist,
+      accommodations: stored.accommodations?.length
+        ? stored.accommodations
+        : base.accommodations,
+      transport: stored.transport?.length ? stored.transport : base.transport,
+      emergencyContacts: stored.emergencyContacts?.length
+        ? stored.emergencyContacts
+        : base.emergencyContacts,
+      shoppingSpots: stored.shoppingSpots?.length
+        ? stored.shoppingSpots
+        : base.shoppingSpots,
+      foodTried: stored.foodTried ?? {},
+      souvenirsBought: stored.souvenirsBought ?? {},
+      checklistDone: stored.checklistDone ?? {},
+      flight: stored.flight ?? base.flight,
+      workshop: stored.workshop ?? base.workshop,
+      generalNotes: stored.generalNotes ?? base.generalNotes,
+    }
   }
 
+  // Version bump: take fresh catalogue, preserve user progress + editable fields.
   return {
-    ...structuredClone(SAMPLE_TRIP),
-    ...stored,
-    days: stored.days?.length ? stored.days : structuredClone(SAMPLE_TRIP.days),
-    locations: stored.locations?.length
-      ? stored.locations
-      : structuredClone(SAMPLE_TRIP.locations),
-    foods: stored.foods?.length ? stored.foods : structuredClone(SAMPLE_TRIP.foods),
-    souvenirs: stored.souvenirs?.length
-      ? stored.souvenirs
-      : structuredClone(SAMPLE_TRIP.souvenirs),
-    checklist: stored.checklist?.length
-      ? stored.checklist
-      : structuredClone(SAMPLE_TRIP.checklist),
-    accommodations: stored.accommodations?.length
-      ? stored.accommodations
-      : structuredClone(SAMPLE_TRIP.accommodations),
-    transport: stored.transport?.length
-      ? stored.transport
-      : structuredClone(SAMPLE_TRIP.transport),
+    ...base,
+    days: stored.days?.length
+      ? stored.days.map((day) => {
+          const fresh = base.days.find((d) => d.id === day.id)
+          return fresh ? { ...day, coverImage: fresh.coverImage, title: day.title } : day
+        })
+      : base.days,
+    transport: stored.transport?.length ? stored.transport : base.transport,
     emergencyContacts: stored.emergencyContacts?.length
-      ? stored.emergencyContacts
-      : structuredClone(SAMPLE_TRIP.emergencyContacts),
-    shoppingSpots: stored.shoppingSpots?.length
-      ? stored.shoppingSpots
-      : structuredClone(SAMPLE_TRIP.shoppingSpots),
+      ? stored.emergencyContacts.map((contact) => {
+          const fresh = base.emergencyContacts.find((c) => c.id === contact.id)
+          return fresh ? { ...fresh, value: contact.value, status: contact.status } : contact
+        })
+      : base.emergencyContacts,
+    locations: base.locations.map((loc) => {
+      if (loc.id !== 'loc-meeting') return loc
+      const saved = stored.locations?.find((l) => l.id === 'loc-meeting')
+      return saved
+        ? {
+            ...loc,
+            nameZh: saved.nameZh || loc.nameZh,
+            address: saved.address || loc.address,
+            note: saved.note || loc.note,
+            googleMapsUrl: saved.googleMapsUrl || loc.googleMapsUrl,
+            verified: false,
+          }
+        : loc
+    }),
     foodTried: stored.foodTried ?? {},
     souvenirsBought: stored.souvenirsBought ?? {},
     checklistDone: stored.checklistDone ?? {},
-    flight: stored.flight ?? structuredClone(SAMPLE_TRIP.flight),
-    workshop: stored.workshop ?? structuredClone(SAMPLE_TRIP.workshop),
+    generalNotes: stored.generalNotes ?? base.generalNotes,
+    flight: stored.flight
+      ? { ...base.flight, ...stored.flight, status: stored.flight.status }
+      : base.flight,
   }
 }
 
@@ -58,7 +99,10 @@ export const localTripRepository: TripRepository = {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (!raw) return structuredClone(SAMPLE_TRIP)
-      return mergeWithSample(JSON.parse(raw) as Partial<TripData>)
+      const merged = mergeWithSample(JSON.parse(raw) as Partial<TripData>)
+      // Persist upgraded version so future loads stay consistent.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged))
+      return merged
     } catch {
       return structuredClone(SAMPLE_TRIP)
     }
