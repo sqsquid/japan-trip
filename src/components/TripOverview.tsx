@@ -1,6 +1,5 @@
 import {
   Building2,
-  CalendarDays,
   CarFront,
   ChevronRight,
   PlaneTakeoff,
@@ -127,10 +126,6 @@ export function TripOverview({ trip, updateTrip }: Props) {
             </p>
             <p className="mt-1 text-xs text-ink-700/75">
               {trip.flight.airport} → {trip.flight.destination}
-            </p>
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-700/70">
-              <CalendarDays className="h-3.5 w-3.5" />
-              Roy 抵埗：{trip.flight.arrivalTime}
             </p>
           </div>
         </article>
