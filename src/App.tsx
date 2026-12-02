@@ -1,5 +1,4 @@
 import { DayCard } from './components/DayCard'
-import { DayTimeline } from './components/DayTimeline'
 import { FoodGuide } from './components/FoodGuide'
 import { HarajukuGuide } from './components/HarajukuGuide'
 import { Header } from './components/Header'
@@ -50,7 +49,6 @@ function TripApp() {
     <div className="pb-20 md:pb-8">
       <Header trip={data} saving={saving} />
       <TripOverview trip={data} />
-      <DayTimeline trip={data} />
 
       <section
         id="itinerary"
