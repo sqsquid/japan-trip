@@ -1,4 +1,20 @@
 import {
+  DndContext,
+  PointerSensor,
+  TouchSensor,
+  closestCenter,
+  type DragEndEvent,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core'
+import {
+  SortableContext,
+  arrayMove,
+  useSortable,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
+import {
   ChevronDown,
   GripVertical,
   Plus,
@@ -13,7 +29,7 @@ import type {
   TripUpdater,
 } from '../types/trip'
 import { EditableText } from './EditableText'
-import { StatusBadge } from './StatusBadge'
+import { StatusBadge, nextStatus } from './StatusBadge'
 
 interface Props {
   day: DayPlan
@@ -27,8 +43,106 @@ function createId() {
   return `act-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 }
 
+interface SortableActivityProps {
+  activity: Activity
+  timeOfDay: TimeOfDay
+  onUpdate: (patch: Partial<Activity>) => void
+  onDelete: () => void
+}
+
+function SortableActivityCard({
+  activity,
+  onUpdate,
+  onDelete,
+}: SortableActivityProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: activity.id })
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  }
+
+  return (
+    <li
+      ref={setNodeRef}
+      style={style}
+      className={`rounded-xl border border-stone-line bg-cream-50/70 p-3 touch-manipulation ${
+        isDragging
+          ? 'z-20 scale-[1.01] border-moss-300 bg-white shadow-[0_12px_28px_rgb(44_42_38_/_0.14)]'
+          : ''
+      }`}
+    >
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          className="inline-flex cursor-grab items-center gap-1 rounded-lg border border-stone-line bg-white px-2 py-1.5 text-moss-600 active:cursor-grabbing touch-none"
+          aria-label="拖曳排序"
+          title="按住拖曳排序"
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical className="h-4 w-4" />
+          <span className="text-[11px] font-medium">拖曳</span>
+        </button>
+        <StatusBadge
+          status={activity.status}
+          onToggle={() => onUpdate({ status: nextStatus(activity.status) })}
+        />
+        <button
+          type="button"
+          onClick={onDelete}
+          className="ml-auto rounded-lg p-1.5 text-ink-700/50 transition hover:bg-white hover:text-red-700"
+          aria-label="刪除活動"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <EditableText
+        value={activity.title}
+        onSave={(title) => onUpdate({ title })}
+        className="mb-2 font-medium"
+        inputClassName="font-medium"
+      />
+      {activity.timeHint ? (
+        <p className="mb-2 text-xs text-moss-600">時間：{activity.timeHint}</p>
+      ) : null}
+      <EditableText
+        label="說明"
+        value={activity.description}
+        multiline
+        onSave={(description) => onUpdate({ description })}
+        className="mb-2"
+      />
+      <EditableText
+        label="備註"
+        value={activity.notes}
+        multiline
+        onSave={(notes) => onUpdate({ notes })}
+        placeholder="可選備註…"
+      />
+    </li>
+  )
+}
+
 export function DayCard({ day, updateTrip, defaultOpen = false }: Props) {
   const [open, setOpen] = useState(defaultOpen)
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: { distance: 6 },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 180, tolerance: 8 },
+    }),
+  )
 
   const updateDay = (mutator: (d: DayPlan) => DayPlan) => {
     updateTrip((prev: TripData) => ({
@@ -89,24 +203,22 @@ export function DayCard({ day, updateTrip, defaultOpen = false }: Props) {
     }))
   }
 
-  const moveActivity = (
+  const reorderActivities = (
     timeOfDay: TimeOfDay,
-    activityId: string,
-    direction: -1 | 1,
+    activeId: string,
+    overId: string,
   ) => {
     updateDay((d) => ({
       ...d,
       sections: d.sections.map((section) => {
         if (section.timeOfDay !== timeOfDay) return section
-        const index = section.activities.findIndex((a) => a.id === activityId)
-        const target = index + direction
-        if (index < 0 || target < 0 || target >= section.activities.length) {
-          return section
+        const oldIndex = section.activities.findIndex((a) => a.id === activeId)
+        const newIndex = section.activities.findIndex((a) => a.id === overId)
+        if (oldIndex < 0 || newIndex < 0 || oldIndex === newIndex) return section
+        return {
+          ...section,
+          activities: arrayMove(section.activities, oldIndex, newIndex),
         }
-        const next = [...section.activities]
-        const [item] = next.splice(index, 1)
-        next.splice(target, 0, item)
-        return { ...section, activities: next }
       }),
     }))
   }
@@ -158,112 +270,72 @@ export function DayCard({ day, updateTrip, defaultOpen = false }: Props) {
           </div>
 
           <div className="space-y-5">
-            {sortedSections.map((section) => (
-              <div key={section.timeOfDay}>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h4 className="font-serif text-lg font-semibold text-ink-900">
-                    {section.label}
-                  </h4>
-                  <button
-                    type="button"
-                    onClick={() => addActivity(section.timeOfDay)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-stone-line bg-white px-2.5 py-1.5 text-xs font-medium text-moss-700 transition hover:bg-moss-50"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    新增活動
-                  </button>
-                </div>
+            {sortedSections.map((section) => {
+              const onDragEnd = (event: DragEndEvent) => {
+                const { active, over } = event
+                if (!over || active.id === over.id) return
+                reorderActivities(
+                  section.timeOfDay,
+                  String(active.id),
+                  String(over.id),
+                )
+              }
 
-                <ul className="space-y-3">
-                  {section.activities.map((activity, index) => (
-                    <li
-                      key={activity.id}
-                      className="rounded-xl border border-stone-line bg-cream-50/70 p-3"
+              return (
+                <div key={section.timeOfDay}>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h4 className="font-serif text-lg font-semibold text-ink-900">
+                      {section.label}
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => addActivity(section.timeOfDay)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-stone-line bg-white px-2.5 py-1.5 text-xs font-medium text-moss-700 transition hover:bg-moss-50"
                     >
-                      <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <div className="flex items-center gap-1 text-moss-500">
-                          <GripVertical className="h-4 w-4" />
-                          <button
-                            type="button"
-                            className="rounded px-1.5 py-0.5 text-[11px] hover:bg-white"
-                            onClick={() => moveActivity(section.timeOfDay, activity.id, -1)}
-                            disabled={index === 0}
-                          >
-                            上移
-                          </button>
-                          <button
-                            type="button"
-                            className="rounded px-1.5 py-0.5 text-[11px] hover:bg-white"
-                            onClick={() => moveActivity(section.timeOfDay, activity.id, 1)}
-                            disabled={index === section.activities.length - 1}
-                          >
-                            下移
-                          </button>
-                        </div>
-                        <StatusBadge status={activity.status} />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateActivity(section.timeOfDay, activity.id, {
-                              status:
-                                activity.status === 'confirmed'
-                                  ? 'unconfirmed'
-                                  : 'confirmed',
-                            })
-                          }
-                          className="rounded-md px-2 py-0.5 text-[11px] text-ink-700/70 hover:bg-white"
-                        >
-                          切換狀態
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => deleteActivity(section.timeOfDay, activity.id)}
-                          className="ml-auto rounded-lg p-1.5 text-ink-700/50 transition hover:bg-white hover:text-red-700"
-                          aria-label="刪除活動"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                      <Plus className="h-3.5 w-3.5" />
+                      新增活動
+                    </button>
+                  </div>
 
-                      <EditableText
-                        value={activity.title}
-                        onSave={(title) =>
-                          updateActivity(section.timeOfDay, activity.id, { title })
-                        }
-                        className="mb-2 font-medium"
-                        inputClassName="font-medium"
-                      />
-                      {activity.timeHint ? (
-                        <p className="mb-2 text-xs text-moss-600">時間：{activity.timeHint}</p>
-                      ) : null}
-                      <EditableText
-                        label="說明"
-                        value={activity.description}
-                        multiline
-                        onSave={(description) =>
-                          updateActivity(section.timeOfDay, activity.id, { description })
-                        }
-                        className="mb-2"
-                      />
-                      <EditableText
-                        label="備註"
-                        value={activity.notes}
-                        multiline
-                        onSave={(notes) =>
-                          updateActivity(section.timeOfDay, activity.id, { notes })
-                        }
-                        placeholder="可選備註…"
-                      />
-                    </li>
-                  ))}
                   {section.activities.length === 0 ? (
-                    <li className="rounded-xl border border-dashed border-stone-line px-3 py-6 text-center text-sm text-ink-700/50">
+                    <div className="rounded-xl border border-dashed border-stone-line px-3 py-6 text-center text-sm text-ink-700/50">
                       尚未有活動，撳上面「新增活動」開始。
-                    </li>
-                  ) : null}
-                </ul>
-              </div>
-            ))}
+                    </div>
+                  ) : (
+                    <DndContext
+                      sensors={sensors}
+                      collisionDetection={closestCenter}
+                      onDragEnd={onDragEnd}
+                    >
+                      <SortableContext
+                        items={section.activities.map((a) => a.id)}
+                        strategy={verticalListSortingStrategy}
+                      >
+                        <ul className="space-y-3">
+                          {section.activities.map((activity) => (
+                            <SortableActivityCard
+                              key={activity.id}
+                              activity={activity}
+                              timeOfDay={section.timeOfDay}
+                              onUpdate={(patch) =>
+                                updateActivity(
+                                  section.timeOfDay,
+                                  activity.id,
+                                  patch,
+                                )
+                              }
+                              onDelete={() =>
+                                deleteActivity(section.timeOfDay, activity.id)
+                              }
+                            />
+                          ))}
+                        </ul>
+                      </SortableContext>
+                    </DndContext>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
       ) : null}
