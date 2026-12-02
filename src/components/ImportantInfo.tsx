@@ -183,7 +183,44 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
           </div>
         </article>
 
-        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)] lg:col-span-2">
+          <h3 className="font-serif text-xl font-semibold text-ink-900">重要時間／開放資訊</h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              {
+                title: '佳元旅館入住',
+                detail: '一般約 15:00–18:00（待確認最新時間）',
+              },
+              {
+                title: '佳元旅館退房',
+                detail: '一般約 10:00；行李寄存待確認',
+              },
+              {
+                title: '陶藝體驗',
+                detail: '12月11日 11:00｜工房無限大',
+              },
+              {
+                title: '回程抵達機場',
+                detail: '建議約 13:55 到成田 T2（起飛 16:55）',
+              },
+              {
+                title: 'L’Atelier Bleu',
+                detail: '營業狀況待確認（冬日／平日可能休息）',
+              },
+              {
+                title: '手信店',
+                detail: '髙田屋・松葉屋等詳情待現場核實',
+              },
+            ].map((row) => (
+              <li key={row.title} className="rounded-xl bg-cream-50 px-4 py-3">
+                <p className="text-sm font-medium text-ink-900">{row.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-700/75">{row.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)] lg:col-span-2">
           <h3 className="mb-4 flex items-center gap-2 font-serif text-xl font-semibold text-ink-900">
             <Phone className="h-5 w-5 text-moss-500" />
             緊急聯絡
