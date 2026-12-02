@@ -6,13 +6,14 @@ import { Header } from './components/Header'
 import { ImportantInfo } from './components/ImportantInfo'
 import { InteractiveMap } from './components/InteractiveMap'
 import { MobileNav } from './components/MobileNav'
+import { ACCESS_PASSWORD_HASH, PasswordGate } from './components/PasswordGate'
 import { SectionHeading } from './components/SectionHeading'
 import { SouvenirChecklist } from './components/SouvenirChecklist'
 import { TravelChecklist } from './components/TravelChecklist'
 import { TripOverview } from './components/TripOverview'
 import { useTripData } from './hooks/useTripData'
 
-export default function App() {
+function TripApp() {
   const { data, loading, error, saving, updateTrip, resetTrip } = useTripData()
 
   if (loading) {
@@ -97,5 +98,13 @@ export default function App() {
 
       <MobileNav />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <PasswordGate expectedHash={ACCESS_PASSWORD_HASH}>
+      <TripApp />
+    </PasswordGate>
   )
 }
