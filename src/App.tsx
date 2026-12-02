@@ -7,12 +7,11 @@ import { MobileNav } from './components/MobileNav'
 import { ACCESS_PASSWORD_HASH, PasswordGate } from './components/PasswordGate'
 import { SectionHeading } from './components/SectionHeading'
 import { SouvenirChecklist } from './components/SouvenirChecklist'
-import { TravelChecklist } from './components/TravelChecklist'
 import { TripOverview } from './components/TripOverview'
 import { useTripData } from './hooks/useTripData'
 
 function TripApp() {
-  const { data, loading, error, saving, updateTrip, resetTrip } = useTripData()
+  const { data, loading, error, saving, updateTrip } = useTripData()
 
   if (loading) {
     return (
@@ -74,15 +73,6 @@ function TripApp() {
       <FoodGuide trip={data} updateTrip={updateTrip} />
       <SouvenirChecklist trip={data} updateTrip={updateTrip} />
       <ImportantInfo trip={data} updateTrip={updateTrip} />
-      <TravelChecklist
-        trip={data}
-        updateTrip={updateTrip}
-        onReset={() => {
-          if (window.confirm('確定要重設所有本機編輯資料？')) {
-            void resetTrip()
-          }
-        }}
-      />
 
       <footer className="border-t border-stone-line/80 bg-white/50 py-8 text-center">
         <p className="font-serif text-lg text-ink-900">{data.title}</p>

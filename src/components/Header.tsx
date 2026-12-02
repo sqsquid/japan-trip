@@ -13,7 +13,6 @@ const navItems = [
   { href: '#food', label: '美食' },
   { href: '#souvenirs', label: '手信' },
   { href: '#info', label: '資訊' },
-  { href: '#checklist', label: '清單' },
 ]
 
 export function Header({ trip, saving }: Props) {

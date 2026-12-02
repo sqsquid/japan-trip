@@ -1,4 +1,4 @@
-import { CheckSquare, Info, Map, NotebookPen, Soup, UtensilsCrossed } from 'lucide-react'
+import { Info, Map, NotebookPen, Soup, UtensilsCrossed } from 'lucide-react'
 
 const items = [
   { href: '#itinerary', label: '行程', icon: NotebookPen },
@@ -6,7 +6,6 @@ const items = [
   { href: '#food', label: '美食', icon: Soup },
   { href: '#souvenirs', label: '手信', icon: UtensilsCrossed },
   { href: '#info', label: '資訊', icon: Info },
-  { href: '#checklist', label: '清單', icon: CheckSquare },
 ]
 
 export function MobileNav() {
