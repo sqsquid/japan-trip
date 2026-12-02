@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Hiragino Sans GB", sans-serif;
+
+  --color-cream-50: #faf8f4;
+  --color-cream-100: #f3ede3;
+  --color-cream-200: #e8dfd0;
+  --color-cream-300: #d4c7b0;
+  --color-ink-700: #3d3a35;
+  --color-ink-800: #2c2a26;
+  --color-ink-900: #1a1815;
+  --color-moss-50: #f2f4f1;
+  --color-moss-100: #e2e8df;
+  --color-moss-200: #c5d0bf;
+  --color-moss-500: #5c6b5a;
+  --color-moss-600: #4a5748;
+  --color-moss-700: #3a4539;
+  --color-clay-400: #b8956c;
+  --color-clay-500: #9a7b55;
+  --color-stone-line: #ddd5c8;
+  --color-warn: #8b6914;
+  --color-warn-bg: #f7f0dc;
+  --color-ok: #3d6b4f;
+  --color-ok-bg: #e8f2ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--color-ink-800);
+  background:
+    radial-gradient(ellipse 120% 80% at 10% -10%, #e8efe6 0%, transparent 50%),
+    radial-gradient(ellipse 90% 60% at 100% 0%, #efe8dc 0%, transparent 45%),
+    linear-gradient(180deg, var(--color-cream-50) 0%, #f6f2eb 40%, var(--color-cream-100) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: var(--color-moss-200);
+  color: var(--color-ink-900);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream-100);
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(44 42 38 / 12%);
+  border: 1px solid var(--color-stone-line);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.marker-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-pin span {
+  transform: rotate(45deg);
+  font-size: 11px;
+  line-height: 1;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s ease-out both;
+}
+
+.stagger-1 {
+  animation-delay: 0.08s;
+}
+.stagger-2 {
+  animation-delay: 0.16s;
+}
+.stagger-3 {
+  animation-delay: 0.24s;
+}
+.stagger-4 {
+  animation-delay: 0.32s;
+}

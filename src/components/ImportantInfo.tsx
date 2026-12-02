@@ -1,0 +1,220 @@
+import { ExternalLink, Phone } from 'lucide-react'
+import type { TripData, TripUpdater } from '../types/trip'
+import { EditableText } from './EditableText'
+import { SectionHeading } from './SectionHeading'
+import { StatusBadge } from './StatusBadge'
+
+interface Props {
+  trip: TripData
+  updateTrip: (updater: TripUpdater) => void
+}
+
+export function ImportantInfo({ trip, updateTrip }: Props) {
+  return (
+    <section id="info" className="mx-auto mt-14 max-w-6xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Important Information"
+        title="重要資訊"
+        description="住宿、航班、租車、陶藝同緊急聯絡。可編輯欄位會自動儲存。"
+      />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+          <h3 className="font-serif text-xl font-semibold text-ink-900">住宿地址</h3>
+          <div className="mt-4 space-y-4">
+            {trip.accommodations.map((acc) => (
+              <div key={acc.id} className="rounded-xl bg-cream-50 p-4">
+                <div className="mb-2 flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-medium text-ink-900">{acc.nameZh}</p>
+                    <p className="text-xs text-ink-700/65">
+                      {acc.nameJa} · {acc.nameEn}
+                    </p>
+                  </div>
+                  <StatusBadge status={acc.status} />
+                </div>
+                <p className="text-sm leading-relaxed text-ink-800">{acc.address}</p>
+                <p className="mt-2 text-xs text-ink-700/70">{acc.nights}</p>
+                {acc.checkIn ? (
+                  <p className="mt-1 text-xs text-ink-700/70">入住：{acc.checkIn}</p>
+                ) : null}
+                {acc.checkOut ? (
+                  <p className="text-xs text-ink-700/70">退房：{acc.checkOut}</p>
+                ) : null}
+                <ul className="mt-2 space-y-1">
+                  {acc.notes.map((note) => (
+                    <li key={note} className="text-xs text-moss-600">
+                      · {note}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={acc.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-moss-600 hover:underline"
+                >
+                  Google Maps <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="font-serif text-xl font-semibold text-ink-900">航班資訊</h3>
+            <StatusBadge status={trip.flight.status} />
+          </div>
+          <div className="space-y-3 rounded-xl bg-cream-50 p-4 text-sm">
+            <p>
+              <span className="text-ink-700/60">日期：</span>
+              {trip.flight.date}
+            </p>
+            <p>
+              <span className="text-ink-700/60">起飛：</span>
+              {trip.flight.departureTime}
+            </p>
+            <p>
+              <span className="text-ink-700/60">機場：</span>
+              {trip.flight.airport}（{trip.flight.terminal}）
+            </p>
+            <p>
+              <span className="text-ink-700/60">目的地：</span>
+              {trip.flight.destination}
+            </p>
+            <p>
+              <span className="text-ink-700/60">Day 1 抵埗：</span>
+              {trip.flight.arrivalPerson} {trip.flight.arrivalTime}
+            </p>
+            {trip.flight.notes.map((note) => (
+              <p key={note} className="text-xs text-moss-600">
+                · {note}
+              </p>
+            ))}
+          </div>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-ink-900">陶藝體驗</h3>
+          <div className="mt-3 rounded-xl bg-cream-50 p-4">
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <div>
+                <p className="font-medium text-ink-900">{trip.workshop.nameZh}</p>
+                <p className="text-xs text-ink-700/65">
+                  {trip.workshop.nameJa} · {trip.workshop.nameEn}
+                </p>
+              </div>
+              <StatusBadge status={trip.workshop.status} />
+            </div>
+            <p className="text-sm text-ink-800">{trip.workshop.time}</p>
+            <p className="mt-1 text-sm text-ink-800">{trip.workshop.address}</p>
+            <ul className="mt-2 space-y-1">
+              {trip.workshop.notes.map((note) => (
+                <li key={note} className="text-xs text-moss-600">
+                  · {note}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={trip.workshop.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-moss-600 hover:underline"
+            >
+              Google Maps <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+        </article>
+
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+          <h3 className="font-serif text-xl font-semibold text-ink-900">租車／交通（可編輯）</h3>
+          <div className="mt-4 space-y-3">
+            {trip.transport.map((item) => (
+              <div key={item.id} className="rounded-xl bg-cream-50 p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <p className="font-medium text-ink-900">{item.title}</p>
+                  <StatusBadge status={item.status} />
+                </div>
+                {item.editable ? (
+                  <EditableText
+                    value={item.details}
+                    multiline
+                    onSave={(details) =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        transport: prev.transport.map((t) =>
+                          t.id === item.id
+                            ? {
+                                ...t,
+                                details,
+                                status: details.includes('待確認')
+                                  ? 'unconfirmed'
+                                  : t.status,
+                              }
+                            : t,
+                        ),
+                      }))
+                    }
+                  />
+                ) : (
+                  <p className="text-sm text-ink-800">{item.details}</p>
+                )}
+                <button
+                  type="button"
+                  className="mt-2 text-xs text-moss-600 hover:underline"
+                  onClick={() =>
+                    updateTrip((prev) => ({
+                      ...prev,
+                      transport: prev.transport.map((t) =>
+                        t.id === item.id
+                          ? {
+                              ...t,
+                              status:
+                                t.status === 'confirmed' ? 'unconfirmed' : 'confirmed',
+                            }
+                          : t,
+                      ),
+                    }))
+                  }
+                >
+                  切換確認狀態
+                </button>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+          <h3 className="mb-4 flex items-center gap-2 font-serif text-xl font-semibold text-ink-900">
+            <Phone className="h-5 w-5 text-moss-500" />
+            緊急聯絡
+          </h3>
+          <ul className="space-y-3">
+            {trip.emergencyContacts.map((contact) => (
+              <li
+                key={contact.id}
+                className="flex items-start justify-between gap-3 rounded-xl bg-cream-50 px-4 py-3"
+              >
+                <div>
+                  <p className="text-sm font-medium text-ink-900">{contact.label}</p>
+                  <EditableText
+                    value={contact.value}
+                    onSave={(value) =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        emergencyContacts: prev.emergencyContacts.map((c) =>
+                          c.id === contact.id ? { ...c, value } : c,
+                        ),
+                      }))
+                    }
+                    className="mt-1"
+                  />
+                </div>
+                <StatusBadge status={contact.status} />
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
+  )
+}
