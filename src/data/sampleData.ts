@@ -4,7 +4,7 @@ const maps = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 
 export const SAMPLE_TRIP: TripData = {
-  version: 1,
+  version: 2,
   title: '日本之旅 — 群馬 & 東京',
   titleEn: 'Japan Trip — Gunma & Tokyo',
   dates: '2026年12月9日–12日',
@@ -663,7 +663,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '傳統日式蒸菓子，軟熟香甜，適合即食，亦適合買手信。',
       tip: '候補店：髙田屋菓子舗（待確認）。',
       image:
-        'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
       shopHint: '髙田屋菓子舗（Takadaya Kashihop）— 詳情待核實',
       shopVerified: false,
     },
@@ -675,7 +675,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '外層塗上甜鹹味噌醬再燒香，係群馬代表性小食。',
       tip: '喺當地小食店或手信店留意有冇得賣。',
       image:
-        'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37f?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
       shopVerified: false,
     },
     {
@@ -698,7 +698,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '顆粒大粒嘅豆類，常做成甜食或手信小食。',
       tip: '留意花豆菓子、蜜漬或包裝小食。',
       image:
-        'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80',
       shopVerified: false,
     },
   ],

@@ -230,7 +230,7 @@ export function DayCard({ day, updateTrip, defaultOpen = false }: Props) {
                         onSave={(title) =>
                           updateActivity(section.timeOfDay, activity.id, { title })
                         }
-                        className="mb-2"
+                        className="mb-2 font-medium"
                         inputClassName="font-medium"
                       />
                       {activity.timeHint ? (

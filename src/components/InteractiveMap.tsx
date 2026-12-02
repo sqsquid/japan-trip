@@ -117,9 +117,15 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
   const updateMeetingPoint = (field: 'nameZh' | 'address' | 'note', value: string) => {
     updateTrip((prev) => ({
       ...prev,
-      locations: prev.locations.map((loc) =>
-        loc.id === 'loc-meeting' ? { ...loc, [field]: value, verified: false } : loc,
-      ),
+      locations: prev.locations.map((loc) => {
+        if (loc.id !== 'loc-meeting') return loc
+        const next = { ...loc, [field]: value, verified: false }
+        if (field === 'address' || field === 'nameZh') {
+          const query = field === 'address' ? value || next.nameZh : next.address || value
+          next.googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+        }
+        return next
+      }),
     }))
   }
 
