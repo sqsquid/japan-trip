@@ -1,6 +1,5 @@
 import { DayCard } from './components/DayCard'
 import { FoodGuide } from './components/FoodGuide'
-import { HarajukuGuide } from './components/HarajukuGuide'
 import { Header } from './components/Header'
 import { ImportantInfo } from './components/ImportantInfo'
 import { InteractiveMap } from './components/InteractiveMap'
@@ -74,7 +73,6 @@ function TripApp() {
       <InteractiveMap trip={data} updateTrip={updateTrip} />
       <FoodGuide trip={data} updateTrip={updateTrip} />
       <SouvenirChecklist trip={data} updateTrip={updateTrip} />
-      <HarajukuGuide trip={data} />
       <ImportantInfo trip={data} updateTrip={updateTrip} />
       <TravelChecklist
         trip={data}

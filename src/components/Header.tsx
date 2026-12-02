@@ -12,7 +12,6 @@ const navItems = [
   { href: '#map', label: '地圖' },
   { href: '#food', label: '美食' },
   { href: '#souvenirs', label: '手信' },
-  { href: '#shopping', label: '原宿' },
   { href: '#info', label: '資訊' },
   { href: '#checklist', label: '清單' },
 ]
