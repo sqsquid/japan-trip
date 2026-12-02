@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import type { TripData, TripUpdater } from '../types/trip'
+import { ImageEditor } from './ImageEditor'
 import { SectionHeading } from './SectionHeading'
 import { StatusBadge } from './StatusBadge'
 
@@ -16,12 +17,19 @@ export function FoodGuide({ trip, updateTrip }: Props) {
     }))
   }
 
+  const updateImage = (id: string, image: string) => {
+    updateTrip((prev) => ({
+      ...prev,
+      foods: prev.foods.map((food) => (food.id === id ? { ...food, image } : food)),
+    }))
+  }
+
   return (
     <section id="food" className="mx-auto mt-14 max-w-6xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Shima Onsen Food"
         title="四万温泉美食指南"
-        description="推薦品嚐清單。商店同營業資訊如未核實，會標示「待確認」。卡片圖片為氛圍參考，實際商品以現場為準。"
+        description="推薦品嚐清單。商店同營業資訊如未核實，會標示「待確認」。可撳「換圖」更新卡片圖片。"
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -40,6 +48,11 @@ export function FoodGuide({ trip, updateTrip }: Props) {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent" />
+                <ImageEditor
+                  imageUrl={food.image}
+                  onSave={(image) => updateImage(food.id, image)}
+                  className="absolute right-3 top-3 z-10"
+                />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <h3 className="font-serif text-xl font-semibold">{food.nameZh}</h3>
                   <p className="text-xs text-white/80">

@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import type { TripData, TripUpdater } from '../types/trip'
+import { ImageEditor } from './ImageEditor'
 import { SectionHeading } from './SectionHeading'
 import { StatusBadge } from './StatusBadge'
 
@@ -19,6 +20,15 @@ export function SouvenirChecklist({ trip, updateTrip }: Props) {
     }))
   }
 
+  const updateImage = (id: string, image: string) => {
+    updateTrip((prev) => ({
+      ...prev,
+      souvenirs: prev.souvenirs.map((item) =>
+        item.id === id ? { ...item, image } : item,
+      ),
+    }))
+  }
+
   const boughtCount = trip.souvenirs.filter((s) => trip.souvenirsBought[s.id]).length
 
   return (
@@ -29,7 +39,7 @@ export function SouvenirChecklist({ trip, updateTrip }: Props) {
       <SectionHeading
         eyebrow="Souvenir Checklist"
         title="四万温泉手信清單"
-        description={`勾選已購買項目，狀態會自動儲存。進度：${boughtCount}/${trip.souvenirs.length}`}
+        description={`勾選已購買項目，狀態會自動儲存。進度：${boughtCount}/${trip.souvenirs.length}。可撳「換圖」更新圖片。`}
       />
 
       <div className="mb-4 rounded-xl border border-dashed border-stone-line bg-warn-bg/60 px-4 py-3 text-sm text-warn">
@@ -40,9 +50,9 @@ export function SouvenirChecklist({ trip, updateTrip }: Props) {
         {trip.souvenirs.map((item) => {
           const bought = Boolean(trip.souvenirsBought[item.id])
           return (
-            <label
+            <div
               key={item.id}
-              className={`flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_24px_rgb(44_42_38_/_0.04)] transition ${
+              className={`flex flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_24px_rgb(44_42_38_/_0.04)] transition ${
                 bought ? 'border-moss-300 ring-1 ring-moss-200' : 'border-stone-line'
               }`}
             >
@@ -53,11 +63,16 @@ export function SouvenirChecklist({ trip, updateTrip }: Props) {
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute right-3 top-3">
+                <div className="absolute left-3 top-3 z-10">
                   <StatusBadge status={item.verified ? 'confirmed' : 'unconfirmed'} />
                 </div>
+                <ImageEditor
+                  imageUrl={item.image}
+                  onSave={(image) => updateImage(item.id, image)}
+                  className="absolute right-3 top-3 z-10"
+                />
               </div>
-              <div className="flex flex-1 flex-col gap-2 p-4">
+              <label className="flex flex-1 cursor-pointer flex-col gap-2 p-4">
                 <div className="flex items-start gap-3">
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
@@ -85,8 +100,8 @@ export function SouvenirChecklist({ trip, updateTrip }: Props) {
                   checked={bought}
                   onChange={() => toggle(item.id)}
                 />
-              </div>
-            </label>
+              </label>
+            </div>
           )
         })}
       </div>
