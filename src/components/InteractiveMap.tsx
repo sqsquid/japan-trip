@@ -178,8 +178,8 @@ export function InteractiveMap({ trip, updateTrip }: Props) {
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border border-stone-line bg-white shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
+      <div className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="overflow-hidden rounded-2xl border border-stone-line bg-white shadow-[0_8px_30px_rgb(44_42_38_/_0.05)] lg:sticky lg:top-4">
           <div className="relative h-[360px] w-full sm:h-[440px]">
             {!mapReady ? (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-cream-100 text-sm text-ink-700/70">

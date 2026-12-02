@@ -21,7 +21,7 @@ export function FoodGuide({ trip, updateTrip }: Props) {
       <SectionHeading
         eyebrow="Shima Onsen Food"
         title="四万温泉美食指南"
-        description="推薦品嚐清單。商店同營業資訊如未核實，會標示「待確認」。"
+        description="推薦品嚐清單。商店同營業資訊如未核實，會標示「待確認」。卡片圖片為氛圍參考，實際商品以現場為準。"
       />
 
       <div className="grid gap-4 sm:grid-cols-2">

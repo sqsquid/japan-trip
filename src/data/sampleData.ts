@@ -4,7 +4,7 @@ const maps = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 
 export const SAMPLE_TRIP: TripData = {
-  version: 3,
+  version: 4,
   title: '日本之旅 — 群馬 & 東京',
   titleEn: 'Japan Trip — Gunma & Tokyo',
   dates: '2026年12月9日–12日',
@@ -663,7 +663,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '傳統日式蒸菓子，軟熟香甜，適合即食，亦適合買手信。',
       tip: '候補店：髙田屋菓子舗（待確認）。',
       image:
-        'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
       shopHint: '髙田屋菓子舗（Takadaya Kashihop）— 詳情待核實',
       shopVerified: false,
     },
@@ -675,7 +675,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '外層塗上甜鹹味噌醬再燒香，係群馬代表性小食。',
       tip: '喺當地小食店或手信店留意有冇得賣。',
       image:
-        'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
       shopVerified: false,
     },
     {
@@ -698,7 +698,7 @@ export const SAMPLE_TRIP: TripData = {
       description: '顆粒大粒嘅豆類，常做成甜食或手信小食。',
       tip: '留意花豆菓子、蜜漬或包裝小食。',
       image:
-        'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=80',
       shopVerified: false,
     },
   ],
@@ -709,7 +709,7 @@ export const SAMPLE_TRIP: TripData = {
       nameJa: '花豆のお菓子',
       description: '以花豆製成嘅甜食手信，群馬常見伴手禮。',
       image:
-        'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=80',
       shopHints: ['まるみや（已定位）', '其他溫泉街小店（待確認）'],
       verified: false,
     },
@@ -719,7 +719,7 @@ export const SAMPLE_TRIP: TripData = {
       nameJa: '温泉まんじゅう',
       description: '經典溫泉手信，可即食亦可帶返去。',
       image:
-        'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
       shopHints: ['髙田屋菓子舗（待確認）'],
       verified: false,
     },
@@ -729,7 +729,7 @@ export const SAMPLE_TRIP: TripData = {
       nameJa: '漬物',
       description: '日式醃菜，適合配白飯或做小食。',
       image:
-        'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
       shopHints: ['溫泉街商店（待確認）'],
       verified: false,
     },
@@ -951,7 +951,7 @@ export const SAMPLE_TRIP: TripData = {
       nameEn: 'Takeshita Street',
       description: '潮流小物、小吃、人氣商店街，週末會比較擠。',
       image:
-        'https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80',
     },
     {
       id: 'shop-cat',
@@ -960,7 +960,7 @@ export const SAMPLE_TRIP: TripData = {
       nameEn: 'Cat Street',
       description: '連接原宿同表参道，氣氛較輕鬆，適合慢慢逛。',
       image:
-        'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1557409518-691ebcd96038?auto=format&fit=crop&w=900&q=80',
     },
     {
       id: 'shop-omotesando',
