@@ -60,7 +60,7 @@ export function Header({ trip, saving }: Props) {
           </h1>
           <p className="mt-3 text-base text-white/85 sm:text-lg">{trip.titleEn}</p>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-            群馬溫泉、榛名山朝聖、陶藝體驗，再到原宿逛街——四日行程一站式管理。
+            {trip.tagline}
           </p>
         </div>
       </div>

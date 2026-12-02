@@ -26,11 +26,14 @@ function mergeWithSample(stored: Partial<TripData> | null): TripData {
   const versionChanged = stored.version !== SAMPLE_TRIP.version
 
   if (!versionChanged) {
-    return {
-      ...base,
-      ...stored,
-      version: SAMPLE_TRIP.version,
-      days: stored.days?.length ? stored.days : base.days,
+  return {
+    ...base,
+    ...stored,
+    version: SAMPLE_TRIP.version,
+    title: stored.title ?? base.title,
+    titleEn: stored.titleEn ?? base.titleEn,
+    tagline: stored.tagline ?? base.tagline,
+    days: stored.days?.length ? stored.days : base.days,
       locations: stored.locations?.length ? stored.locations : base.locations,
       foods: stored.foods?.length ? stored.foods : base.foods,
       souvenirs: stored.souvenirs?.length ? stored.souvenirs : base.souvenirs,

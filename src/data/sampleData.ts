@@ -4,9 +4,10 @@ const maps = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 
 export const SAMPLE_TRIP: TripData = {
-  version: 5,
-  title: '日本之旅 — 群馬 & 東京',
-  titleEn: 'Japan Trip — Gunma & Tokyo',
+  version: 6,
+  title: '第一屆隻秋大會',
+  titleEn: '希望唔係最後一屆 (finger crossed🤞🏻)',
+  tagline: '友誼小船考驗行程如下',
   dates: '2026年12月9日–12日',
   dateRange: '9–12 December 2026',
   heroImage:

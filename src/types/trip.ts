@@ -153,6 +153,7 @@ export interface TripData {
   version: number
   title: string
   titleEn: string
+  tagline: string
   dates: string
   dateRange: string
   heroImage: string
