@@ -48,7 +48,7 @@ function TripApp() {
   return (
     <div className="pb-20 md:pb-8">
       <Header trip={data} saving={saving} />
-      <TripOverview trip={data} />
+      <TripOverview trip={data} updateTrip={updateTrip} />
 
       <section
         id="itinerary"

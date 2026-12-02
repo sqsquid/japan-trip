@@ -5,14 +5,15 @@ import {
   ChevronRight,
   PlaneTakeoff,
 } from 'lucide-react'
-import type { TripData } from '../types/trip'
-import { StatusBadge } from './StatusBadge'
+import type { TripData, TripUpdater } from '../types/trip'
+import { StatusBadge, nextStatus } from './StatusBadge'
 
 interface Props {
   trip: TripData
+  updateTrip: (updater: TripUpdater) => void
 }
 
-export function TripOverview({ trip }: Props) {
+export function TripOverview({ trip, updateTrip }: Props) {
   return (
     <section id="overview" className="mx-auto max-w-6xl scroll-mt-8 px-4 sm:px-6 lg:px-8">
       <div className="-mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -50,7 +51,19 @@ export function TripOverview({ trip }: Props) {
               <li key={acc.id} className="rounded-xl bg-cream-50 p-3">
                 <div className="mb-1 flex items-start justify-between gap-2">
                   <p className="text-sm font-medium text-ink-900">{acc.nameZh}</p>
-                  <StatusBadge status={acc.status} />
+                  <StatusBadge
+                    status={acc.status}
+                    onToggle={() =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        accommodations: prev.accommodations.map((item) =>
+                          item.id === acc.id
+                            ? { ...item, status: nextStatus(item.status) }
+                            : item,
+                        ),
+                      }))
+                    }
+                  />
                 </div>
                 <p className="text-xs text-ink-700/70">{acc.nights}</p>
               </li>
@@ -68,7 +81,19 @@ export function TripOverview({ trip }: Props) {
               <li key={item.id} className="rounded-xl bg-cream-50 p-3">
                 <div className="mb-1 flex items-start justify-between gap-2">
                   <p className="text-sm font-medium text-ink-900">{item.title}</p>
-                  <StatusBadge status={item.status} />
+                  <StatusBadge
+                    status={item.status}
+                    onToggle={() =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        transport: prev.transport.map((row) =>
+                          row.id === item.id
+                            ? { ...row, status: nextStatus(row.status) }
+                            : row,
+                        ),
+                      }))
+                    }
+                  />
                 </div>
                 <p className="text-xs leading-relaxed text-ink-700/75">{item.details}</p>
               </li>
@@ -84,7 +109,18 @@ export function TripOverview({ trip }: Props) {
           <div className="rounded-xl bg-cream-50 p-3">
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="text-sm font-medium text-ink-900">回程 · 12月12日</p>
-              <StatusBadge status={trip.flight.status} />
+              <StatusBadge
+                status={trip.flight.status}
+                onToggle={() =>
+                  updateTrip((prev) => ({
+                    ...prev,
+                    flight: {
+                      ...prev.flight,
+                      status: nextStatus(prev.flight.status),
+                    },
+                  }))
+                }
+              />
             </div>
             <p className="text-sm text-ink-800">
               {trip.flight.departureTime} ｜ {trip.flight.terminal}
