@@ -2,7 +2,7 @@ import { ExternalLink, Phone } from 'lucide-react'
 import type { TripData, TripUpdater } from '../types/trip'
 import { EditableText } from './EditableText'
 import { SectionHeading } from './SectionHeading'
-import { StatusBadge } from './StatusBadge'
+import { StatusBadge, nextStatus } from './StatusBadge'
 
 interface Props {
   trip: TripData
@@ -31,7 +31,19 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
                       {acc.nameJa} · {acc.nameEn}
                     </p>
                   </div>
-                  <StatusBadge status={acc.status} />
+                  <StatusBadge
+                    status={acc.status}
+                    onToggle={() =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        accommodations: prev.accommodations.map((item) =>
+                          item.id === acc.id
+                            ? { ...item, status: nextStatus(item.status) }
+                            : item,
+                        ),
+                      }))
+                    }
+                  />
                 </div>
                 <p className="text-sm leading-relaxed text-ink-800">{acc.address}</p>
                 <p className="mt-2 text-xs text-ink-700/70">{acc.nights}</p>
@@ -64,7 +76,18 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
         <article className="rounded-2xl border border-stone-line bg-white p-5 shadow-[0_8px_30px_rgb(44_42_38_/_0.05)]">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="font-serif text-xl font-semibold text-ink-900">航班資訊</h3>
-            <StatusBadge status={trip.flight.status} />
+            <StatusBadge
+              status={trip.flight.status}
+              onToggle={() =>
+                updateTrip((prev) => ({
+                  ...prev,
+                  flight: {
+                    ...prev.flight,
+                    status: nextStatus(prev.flight.status),
+                  },
+                }))
+              }
+            />
           </div>
           <div className="space-y-3 rounded-xl bg-cream-50 p-4 text-sm">
             <p>
@@ -103,7 +126,18 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
                   {trip.workshop.nameJa} · {trip.workshop.nameEn}
                 </p>
               </div>
-              <StatusBadge status={trip.workshop.status} />
+              <StatusBadge
+                status={trip.workshop.status}
+                onToggle={() =>
+                  updateTrip((prev) => ({
+                    ...prev,
+                    workshop: {
+                      ...prev.workshop,
+                      status: nextStatus(prev.workshop.status),
+                    },
+                  }))
+                }
+              />
             </div>
             <p className="text-sm text-ink-800">{trip.workshop.time}</p>
             <p className="mt-1 text-sm text-ink-800">{trip.workshop.address}</p>
@@ -132,7 +166,19 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
               <div key={item.id} className="rounded-xl bg-cream-50 p-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <p className="font-medium text-ink-900">{item.title}</p>
-                  <StatusBadge status={item.status} />
+                  <StatusBadge
+                    status={item.status}
+                    onToggle={() =>
+                      updateTrip((prev) => ({
+                        ...prev,
+                        transport: prev.transport.map((t) =>
+                          t.id === item.id
+                            ? { ...t, status: nextStatus(t.status) }
+                            : t,
+                        ),
+                      }))
+                    }
+                  />
                 </div>
                 {item.editable ? (
                   <EditableText
@@ -158,26 +204,6 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
                 ) : (
                   <p className="text-sm text-ink-800">{item.details}</p>
                 )}
-                <button
-                  type="button"
-                  className="mt-2 text-xs text-moss-600 hover:underline"
-                  onClick={() =>
-                    updateTrip((prev) => ({
-                      ...prev,
-                      transport: prev.transport.map((t) =>
-                        t.id === item.id
-                          ? {
-                              ...t,
-                              status:
-                                t.status === 'confirmed' ? 'unconfirmed' : 'confirmed',
-                            }
-                          : t,
-                      ),
-                    }))
-                  }
-                >
-                  切換確認狀態
-                </button>
               </div>
             ))}
           </div>
@@ -246,7 +272,19 @@ export function ImportantInfo({ trip, updateTrip }: Props) {
                     className="mt-1"
                   />
                 </div>
-                <StatusBadge status={contact.status} />
+                <StatusBadge
+                  status={contact.status}
+                  onToggle={() =>
+                    updateTrip((prev) => ({
+                      ...prev,
+                      emergencyContacts: prev.emergencyContacts.map((c) =>
+                        c.id === contact.id
+                          ? { ...c, status: nextStatus(c.status) }
+                          : c,
+                      ),
+                    }))
+                  }
+                />
               </li>
             ))}
           </ul>
